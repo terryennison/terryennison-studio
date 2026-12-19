@@ -388,6 +388,14 @@ a {
   object-fit: cover;
 }
 
+.about-copy h1 {
+  margin: 0 0 20px;
+  font-family: "Bodoni Moda", "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1;
+}
+
 .about-copy p {
   margin: 0 0 37.5px;
   font-family: "Playfair Display", Georgia, serif;
@@ -408,6 +416,22 @@ a {
   color: #fff;
   font-family: Inter, sans-serif;
   font-size: 13px;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a {
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+.home-id {
+  margin: 28px 0 0;
+  font-family: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
 }
 
 dialog.lightbox {
@@ -473,6 +497,11 @@ dialog.lightbox::backdrop {
   .about-layout {
     padding: 0 20px;
     margin-top: 16px;
+  }
+
+  .about-copy h1 {
+    font-size: 28px;
+    margin-bottom: 14px;
   }
 
   .about-copy p {
