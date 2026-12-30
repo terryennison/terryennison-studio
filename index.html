@@ -55,15 +55,7 @@
   }
   </script>
 
-<style>
-#project{display:none;padding:32px 0;border-bottom:1px solid}
-#project:target{display:block}
-#project h2{font-size:clamp(32px,4vw,60px)}
-#project p{max-width:480px}
-#project .buttons{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-#project button,#project .secondary{font:inherit;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer;color:inherit}
-#project button{font-size:15px;margin-left:8px}
-</style></head>
+</head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="./">Terry Ennison Studio</a><nav aria-label="Primary"><a href="./#work">Work</a><a href="about.html">About</a><a href="./audit/">Brand Gap Audit &#8594;</a></nav></header>
@@ -71,27 +63,10 @@
 <section class="hero"><div><small>Rochester, NY &nbsp; / &nbsp; Accra, Ghana</small>
 <h1>Creative<br>Director</h1>
 <p>I’m Terry Ennison. I direct campaigns for fashion, music and nightlife, from the first concept to the final frame.</p>
-<a class="button" href="#project" id="start">Start a project <span>&#8594;</span></a></div>
+<a class="button" href="project.html" id="start">Start a project <span>&#8594;</span></a></div>
 <a href="cavalry.html"><img src="images/hero.jpg" alt="Cavalry campaign portrait with red lettering and a flower"><div class="line"><span>Featured / Cavalry</span>View project &#8594;</div></a></section>
-<section id="project" tabindex="-1" aria-labelledby="project-heading">
-<a href="#start" style="float:right;text-decoration:underline">Close</a>
-<h2 id="project-heading">Start a project</h2>
-<p>Tell me about your brand, what you want to make, your timeline and your budget.</p>
-<p><strong>ennisonzz@gmail.com</strong> <button type="button" id="copy-address" hidden>Copy email</button></p>
-<div class="buttons"><a class="button" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ennisonzz%40gmail.com&amp;su=Creative%20direction%20inquiry">Open Gmail ↗</a>
-<a class="secondary" href="mailto:ennisonzz@gmail.com?subject=Creative%20direction%20inquiry">Use email app</a></div>
-<div role="status" id="copy-result"></div>
-</section>
-<script>
-const copyAddress=document.getElementById('copy-address');
-copyAddress.hidden=false;
-copyAddress.onclick=async()=>{
-const address=document.querySelector('#project strong');
-const status=document.getElementById('copy-result');
-try{await navigator.clipboard.writeText(address.textContent);status.textContent='Email address copied.'}
-catch{const range=document.createRange();range.selectNodeContents(address);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);status.textContent='Address selected. Use Copy on your device.'}
-};
-</script>
+<a id="project" href="project.html" class="skip">Open project inquiry</a>
+<script>if(location.hash==='#project')location.replace('project.html')</script>
 <section id="work"><div class="line"><h2 style="font-family:Arial;text-transform:none">Selected work</h2>01 — 03</div>
 <div class="cards"><a href="cavalry.html"><img src="images/cavalry/01.jpg" alt=""><h3>Cavalry &#8594;</h3><small>01 / Fashion</small></a>
 <a href="area-51.html"><img src="images/area-51/01.jpg" alt=""><h3>Area 51 &#8594;</h3><small>02 / Nightlife</small></a>
