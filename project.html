@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Start a project | Terry Ennison Studio</title><link rel="stylesheet" href="css/studio.css">
+<style>
+main{display:grid;grid-template-columns:1fr 1fr;gap:5vw;padding:5vw 0}h1{font-size:min(9vw,145px)}label{display:block;margin:16px 0;font-weight:bold}input,textarea{display:block;width:100%;padding:14px;margin-top:7px;font:16px Arial;border:1px solid #888;background:transparent}button{font:inherit;background:none;padding:0;border:none;cursor:pointer;text-decoration:underline}.button{text-decoration:none}main a:not(.button){text-decoration:underline}article p{max-width:390px}textarea{resize:vertical}#status{font-weight:bold;color:#85360b} @media(max-width:760px){main{display:block}h1{font-size:15vw}form{border-top:1px solid;margin-top:24px}}
+</style></head><body><header><a class="brand" href="./">Terry Ennison Studio</a><nav aria-label="Primary"><a href="./#work">Work</a><a href="about.html">About</a><a href="./audit/">Brand Gap Audit &#8594;</a></nav></header>
+<main><article><small>Project inquiries</small><h1>Start a<br>project</h1><p>Write a short brief here, then send it from Gmail or copy it into your preferred email service.</p><strong>ennisonzz@gmail.com</strong></article>
+<form action="https://mail.google.com/mail/" method="get" target="_blank" rel="noopener">
+<input type="hidden" name="view" value="cm"><input type="hidden" name="fs" value="1"><input type="hidden" name="to" value="ennisonzz@gmail.com">
+<label>Project or brand name<input required name="su" maxlength="90" placeholder="Your project"></label>
+<label>Project brief<textarea name="body" required rows="7" maxlength="900" placeholder="Tell me what you need, your timeline and your budget."></textarea></label>
+<button class="button" type="submit">Continue to Gmail →</button>
+<p><button id="copy" type="button" hidden>Copy brief</button> &nbsp; <a id="app" href="mailto:ennisonzz@gmail.com">Open email app</a></p>
+<p role="status" id="status"></p><textarea hidden readonly id="fallback" aria-label="Copy this brief" rows="6"></textarea>
+</form></main>
+<script>
+const form=document.forms[0],copy=document.querySelector('#copy'),fallback=document.querySelector('#fallback'),msg=document.querySelector('#status');
+copy.hidden=false;
+form.oninput=()=>{
+fallback.hidden=true;msg.textContent='';
+document.querySelector('#app').href='mailto:ennisonzz@gmail.com?subject='+encodeURIComponent(form.elements.su.value)+'&body='+encodeURIComponent(form.elements.body.value)
+};
+copy.onclick=async()=>{
+if(!form.reportValidity())return;
+const brief=form.elements.su.value+'\n\n'+form.elements.body.value;
+try{await navigator.clipboard.writeText(brief);msg.textContent='Brief copied. Paste it into an email to ennisonzz@gmail.com.'}
+catch{fallback.hidden=false;fallback.value=brief;fallback.select();msg.textContent='Select Copy, then email the brief to ennisonzz@gmail.com.'}
+};
+form.onsubmit=()=>{msg.textContent='Finish sending in Gmail. If it didn’t open, use Copy brief.'};
+</script></body></html>
